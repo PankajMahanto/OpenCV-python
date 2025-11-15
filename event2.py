@@ -1,0 +1,37 @@
+import cv2
+import numpy as np
+
+img = cv2.imread('img/apple.png')
+img = np.zeros((512,512,3))
+
+flag=0
+ix=-1
+iy = -1
+
+def draw(event,x,y,flags,params):
+    
+    global flag,ix,iy
+    if event == 1:
+        flag=1
+        ix=x
+        iy=y
+        
+    elif event == 0:
+        if flag==1:
+            cv2.rectangle(img,pt1=(ix,iy),pt2=(x,y),color=(0,255,255),thickness=-1)
+    elif event == 4:
+        flag=0
+        cv2.rectangle(img,pt1=(ix,iy),pt2=(x,y),color=(0,255,255),thickness=-1)
+        # pass
+        
+
+cv2.namedWindow(winname='window')
+cv2.setMouseCallback('window',draw)
+
+while True:
+    
+    cv2.imshow('window',img)
+    
+    if cv2.waitKey(1) & 0xFF==ord('x'):
+        break
+cv2.destroyAllWindows()
